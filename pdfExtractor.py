@@ -6,9 +6,9 @@ from datetime import datetime
 
 
 
-ordner = Path(r"C:/Users/H02D/OneDrive - Mainova AG/Dokumente/EmailAnhang")
+ordner = Path(r"YourPDFOutlookEmailFolder")
 
-leitungsZielOrdner = Path(r"C:/Users/H02D/OneDrive - Mainova AG/TM Digitalisierung von Abnahmedokumenten Gas HD - Dokumente/General/HD's/10062")
+leitungsZielOrdner = Path(r"YourPDFOutputPath")
 
 for pdf_datei in ordner.glob("*.pdf"):
     print(pdf_datei)
