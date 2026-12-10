@@ -26,7 +26,7 @@ docs = []
 Y = []
 embeddings = []
 
-root = Path(r"C:/Users/H02D/OneDrive - Mainova AG/TM Anlagendokumentation - Anlagen")
+root = Path(r"YourDocumentListPath")
 
 """
 import os
@@ -46,7 +46,7 @@ for folder in root.rglob("*"):
 
 import os
 
-#pfad = r"C:/Users/H02D/OneDrive - Mainova AG/TM Digitalisierung von Abnahmedokumenten Gas HD - Dokumente/General/HD's/00000/00.4 - Projekt Unvollständige Dokumentationen/2.0 - unbebautes Gebiet/ID-Nr. C007 HD 0003 Frankfurt am Main Wächtersbacher Straße Harheim Am Auweg"
+#pfad = r"YourPath"
 
 #print(os.path.exists(pfad))
 #print(os.listdir(pfad))
@@ -131,7 +131,7 @@ model = joblib.load("classifier.pkl")
 vectorizer = joblib.load("vectorizer.pkl")
 
 
-root2 = Path(r"C:/Users/H02D/OneDrive - Mainova AG/TM Digitalisierung von Abnahmedokumenten Gas HD - Dokumente/General/HD's/11013/33.0 - Bad Homburg")
+root2 = Path(r"YourPath")
 neueZuordnungen = []
 altePDFNamen = []
 jahre = []
@@ -226,7 +226,7 @@ from openpyxl import load_workbook
 # Datei öffnen
 
 
-wb = load_workbook("1.0.0.0 - Datenbank Rohrleitung Dokumentation(Kopie).xlsx")
+wb = load_workbook("YourExcelList")
 ws = wb.active
 
 ws = wb["Datenbank"]
@@ -261,18 +261,18 @@ for nZ in neueZuordnungen:
     
     i+=1
 
-wb.save("1.0.0.0 - Datenbank Rohrleitung Dokumentation(Kopie).xlsx")
+wb.save("YourExcelList")
 wb.close()
 
 excel = win32.DispatchEx("Excel.Application")
 
 print("Vorher:", excel.Workbooks.Count)
 
-wb_excel = excel.Workbooks.Open(r"C:/Users/H02D/Documents/1.0.0.0 - Datenbank Rohrleitung Dokumentation(Kopie).xlsx")
+wb_excel = excel.Workbooks.Open(r"YourExcelList")
 
 print("Nachher:", excel.Workbooks.Count)
 
-print(os.path.exists("C:/Users/H02D/Documents/1.0.0.0 - Datenbank Rohrleitung Dokumentation(Kopie).xlsx"))
+print(os.path.exists("YourExcelList"))
 print("Workbook:", wb_excel)
 print("Typ Workbook:", type(wb_excel))
 
@@ -283,7 +283,7 @@ wb_excel.Close()
 excel.Quit()
 
 
-wb2 = load_workbook("1.0.0.0 - Datenbank Rohrleitung Dokumentation(Kopie).xlsx", data_only=True)
+wb2 = load_workbook("YourExcelList", data_only=True)
 ws2 = wb2.active
 
 print("Umbenennen läuft...")
